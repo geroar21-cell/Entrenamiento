@@ -243,7 +243,7 @@ function vEnt(){
 function vWork(){
   const s=SES[dr.s];
   return `<div class="hero"><div class="w"><p class="mut">Entrenamiento ${dr.s}</p><h1>${s.n}</h1><p class="mut" style="margin-top:8px">Haz antes 1 o 2 series ligeras del primer ejercicio. Marca cada serie al terminarla.</p></div></div>
-  <section><div class="w"><h3>Al terminar el descanso</h3><div class="chips"><button data-a="snd" aria-pressed="${sonar()}">Campanita</button><button data-a="ntf" aria-pressed="${!!avisa()}">Notificación</button></div></div></section>
+  <section><div class="w"><h3>Al terminar el descanso</h3><div class="chips"><button data-a="snd" aria-pressed="${sonar()}">Campanita</button><button data-a="ntf" aria-pressed="${!!avisa()}">Notificación</button><button data-a="mus" aria-pressed="${!!cfg().mus}">Escucho música</button></div><p class="mut">${cfg().mus?'Tu música no se para, pero deja la app abierta: con el móvil bloqueado el aviso puede fallar.':'Suena aunque bloquees el móvil o cambies de app. No la cierres del todo. Si pones música, se parará en cada descanso.'}</p></div></section>
   ${s.x.map(b=>{const x=dr.sw[b]||b,E=EX[x],p=plan(x),l=last(x),sec=E.t==='sec';
     return `<section><div class="w"><div class="row sp"><h2 class="grow">${h(E.n)}</h2><button class="tx" data-a="swap" data-v="${b}">Variante</button></div><p class="mut">${E.s} series de ${E.lo}-${E.hi} ${sec?'segundos':'repeticiones'}. ${h(E.c)}</p><p class="tip">${h(p.t)}</p>${l?`<p class="mut">Última vez: ${l.map(q=>sec?q.r+' s':(q.k?nf(q.k)+' kg × ':'')+q.r).join(', ')}</p>`:''}
     ${dr.ex[x].map((q,i)=>`<div class="set"><b>${i+1}</b><div>${sec?'':`<label for="k-${x}-${i}">${E.t==='bw'?'kg extra':'kg'}</label><input id="k-${x}-${i}" data-i="${x},${i},k" inputmode="decimal" autocomplete="off" value="${h(q.k)}">`}</div><div><label for="r-${x}-${i}">${sec?'segundos':'repes'}</label><input id="r-${x}-${i}" data-i="${x},${i},r" inputmode="numeric" autocomplete="off" value="${h(q.r)}" placeholder="${E.lo}-${E.hi}"></div>${ck('set',x+','+i,q.ok,'Serie '+(i+1)+' hecha')}</div>`).join('')}<button class="tx" data-a="addset" data-v="${x}">Añadir serie</button></div></section>`}).join('')}
@@ -297,9 +297,22 @@ const mk=x=>{const p=plan(x);return[...Array(EX[x].s)].map(()=>({k:p.kg==null?''
 const go=t=>{tab=t;try{history.replaceState(null,'','#'+t)}catch{}render();scrollTo(0,0)};
 let AC=null,bell=[],lock=null;
 const sonar=()=>cfg().snd!==false,avisa=()=>cfg().ntf&&'Notification'in self&&Notification.permission==='granted';
-const callar=()=>{bell.forEach(o=>{try{o.stop()}catch{}});bell=[]};
+const PA=new Audio();let paU='';
+function pista(seg){
+  const R=11025,n=Math.ceil((seg+2.8)*R),b=new ArrayBuffer(44+n*2),v=new DataView(b),d=new Int16Array(b,44),tx=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt()));
+  tx(0,'RIFF');v.setUint32(4,36+n*2,true);tx(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,R,true);v.setUint32(28,R*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);tx(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)d[i]=i&64?2:-2;
+  const a0=Math.floor(seg*R);
+  for(let i=a0;i<n;i++){let y=0;for(const o of[0,.55,1.1]){const t=(i-a0)/R-o;if(t>0)y+=Math.min(1,t/.006)*(.5*Math.sin(8283.8*t)*Math.exp(-3*t)+.2*Math.sin(16569*t)*Math.exp(-4.5*t))}d[i]=Math.max(-1,Math.min(1,y))*31000}
+  if(paU)URL.revokeObjectURL(paU);PA.src=paU=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+  if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Descanso: sonará al terminar',artist:'Entreno',artwork:[{src:new URL('icono-512.png',location.href).href,sizes:'512x512',type:'image/png'}]})}
+  return PA.play()}
+const callar=()=>{PA.pause();if(paU){URL.revokeObjectURL(paU);paU='';PA.removeAttribute('src');PA.load()}bell.forEach(o=>{try{o.stop()}catch{}});bell=[]};
 function campana(seg){
   callar();if(!sonar())return;
+  if(!cfg().mus){pista(seg).catch(er=>{if(er.name!=='AbortError')campanaWeb(seg)});return}
+  campanaWeb(seg)}
+function campanaWeb(seg){
   try{AC??=new(self.AudioContext||self.webkitAudioContext)();AC.resume();const t0=AC.currentTime+seg;
     [0,.55,1.1].forEach(d=>[[1318.5,.5],[2637,.22],[3951,.1]].forEach(([f,v])=>{const o=AC.createOscillator(),g=AC.createGain(),t=t0+d;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.6);bell.push(o)}))}catch{}}
 async function despierta(on){try{if(on){if(!lock||lock.released)lock=await navigator.wakeLock?.request('screen');if($('rest').hidden){lock?.release();lock=null}}else{lock?.release();lock=null}}catch{}}
@@ -347,6 +360,7 @@ bkp(){put('cfg',{...cfg(),bk:hoy()});const u=URL.createObjectURL(new Blob([JSON.
 rst(){if(Object.keys(D).length&&!open.rs){open.rs=1;return toast('Se sustituirán los datos actuales. Pulsa otra vez para elegir la copia.')}open.rs=0;$('fb').click()},
 rmore(){rEnd+=3e4;campana((rEnd-Date.now())/1e3)},rstop(){finRest()},
 snd(){put('cfg',{...cfg(),snd:!sonar()});if(!sonar())callar();else if($('rest').hidden)campana(.05);else campana((rEnd-Date.now())/1e3);render()},
+mus(){put('cfg',{...cfg(),mus:!cfg().mus});if(!$('rest').hidden)campana((rEnd-Date.now())/1e3);render()},
 async ntf(){if(avisa()){put('cfg',{...cfg(),ntf:false});return render()}
   if(!('Notification'in self))return toast('Este navegador no permite notificaciones.');
   const p=await Notification.requestPermission();if(p!=='granted')return toast('El permiso está bloqueado. Actívalo en Ajustes del móvil, en las notificaciones de esta app.');
