@@ -1,4 +1,4 @@
-const C='entreno-6',F=['./','index.html','manifest.webmanifest','cabecera.jpg','letra.woff2','icono-192.png','icono-512.png','icono-mascara.png'];
+const C='entreno-7',F=['./','index.html','manifest.webmanifest','cabecera.jpg','letra.woff2','icono-192.png','icono-512.png','icono-mascara.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('entreno-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
