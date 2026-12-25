@@ -59,7 +59,7 @@ svg.ch{width:100%;height:200px;display:block}[hidden]{display:none!important}
 <nav aria-label="Secciones"><div id="nav"></div></nav>
 <script>
 {
-const SES={A:{n:'Empuje fuerte',d:'Pecho, hombro y tríceps',x:['banca','militar','contractora','latman','tripolea']},B:{n:'Tirón fuerte',d:'Espalda y bíceps',x:['dominadas','remobajo','pajpolea','curlpolea']},C:{n:'Empuje variado',d:'Pecho alto, hombro y abdomen',x:['inclinado','cruces','latpolea','tricabeza','plancha']},D:{n:'Tirón variado',d:'Espalda, bíceps y abdomen',x:['jalon','remouno','pajaros','martillo','abdomen']}};
+const SES={A:{n:'Empuje fuerte',d:'Pecho, hombro y tríceps',x:['banca','militar','contractora','latman','tripolea']},B:{n:'Tirón fuerte',d:'Espalda y bíceps',x:['dominadas','remobajo','face','curlpolea']},C:{n:'Empuje variado',d:'Pecho alto, hombro y abdomen',x:['inclinado','cruces','latpolea','tricabeza','plancha']},D:{n:'Tirón variado',d:'Espalda, bíceps y abdomen',x:['jalon','remouno','pajaros','martillo','abdomen']}};
 const e=(n,s,lo,hi,t,kg,c,alt,r=90)=>({n,s,lo,hi,t,kg,c,alt,r});
 const EX={
 banca:e('Press de banca en barra guiada',4,6,10,'bar',65,'Coloca antes los topes a la altura del pecho, para que la barra nunca pueda aplastarte.','bancapausa',150),
@@ -78,7 +78,7 @@ remobajo:e('Remo en polea baja',4,8,12,'cab',35,'Lleva el agarre al ombligo sin 
 remobarra:e('Remo con barra guiada',4,8,12,'bar',null,'Espalda recta y rodillas poco flexionadas. Si notas molestias, vuelve a la polea.','remobajo',120),
 face:e('Face pull con cuerda',3,12,20,'cab',null,'Polea alta. Tira hacia la cara y abre los codos.','pajaros',75),
 pajpolea:e('Pájaro en polea alta, un brazo',3,12,20,'cab',null,'De lado a la polea, coge el cable con la mano más lejana y abre el brazo hacia fuera. Codo casi fijo.','pajaros',60),
-pajaros:e('Pájaros con mancuernas',3,12,20,'db',null,'Pecho apoyado en el banco inclinado.','pajpolea',75),
+pajaros:e('Pájaros con mancuernas',3,12,20,'db',null,'Pecho apoyado en el banco inclinado.','face',75),
 curlpolea:e('Curl de bíceps en polea baja',3,8,12,'cab',null,'Codos quietos y bajada de 3 segundos.','curlman',75),
 curlman:e('Curl con mancuerna, un brazo',3,8,12,'db',16,'Carga una sola mancuerna, hasta 18 kg, y alterna brazos.','curlpolea',75),
 martillo:e('Curl martillo',3,10,15,'db',10,'Pulgares arriba. Sin balanceo.','marcuerda',75),
@@ -93,7 +93,7 @@ plancha:e('Plancha',3,30,60,'sec',null,'Glúteos y abdomen apretados. Anota segu
 planchalat:e('Plancha lateral',3,20,45,'sec',null,'Segundos por lado, con el cuerpo en línea recta.','plancha',60),
 abdomen:e('Elevación de piernas colgado',3,10,15,'bw',0,'Sube sin impulso. Si notas molestias, usa el crunch.','crunch',60),
 crunch:e('Crunch en polea alta, sentado',3,12,20,'cab',null,'Sentado en el banco, enrolla el tronco.','abdomen',60)};
-const RETOS=['Haz 45 dominadas en total, en las series que necesites.','Baja en 3 segundos todas las repeticiones de banca.','En la última serie de contractora, quita un 20 % de peso y sigue hasta que te queden 1 o 2.','Acumula 3 minutos de plancha en los ratos que quieras.','Encadena laterales y pájaros sin descanso, tres veces.','Supera en una repetición tu total de remo de la última vez.'];
+const RETOS=['Haz 45 dominadas en total, en las series que necesites.','Baja en 3 segundos todas las repeticiones de banca.','En la última serie de contractora, quita un 20 % de peso y sigue hasta que te queden 1 o 2.','Acumula 3 minutos de plancha en los ratos que quieras.','Encadena laterales y face pull sin descanso, tres veces.','Supera en una repetición tu total de remo de la última vez.'];
 const ING={pollo:['Pechuga de pollo','Carne y pescado','g'],hamb:['Hamburguesas de pollo','Carne y pescado','ud'],lomo:['Lomo de cerdo en filetes','Carne y pescado','g'],salmon:['Salmón','Carne y pescado','g'],pavo:['Pavo cocido','Carne y pescado','g'],serrano:['Jamón serrano','Carne y pescado','g'],merluza:['Merluza en filetes','Congelados','g'],vercong:['Salteado de verduras','Congelados','g'],pimceb:['Pimiento y cebolla (ya tienes)','Congelados','g'],noquis:['Ñoquis con verduras','Congelados','paquete'],papas:['Papas','Fruta y verdura','g'],tomate:['Tomate','Fruta y verdura','ud'],lechuga:['Lechuga o canónigos','Fruta y verdura','bolsa'],calabacin:['Calabacín','Fruta y verdura','ud'],champi:['Champiñones laminados','Fruta y verdura','g'],zanah:['Zanahoria','Fruta y verdura','ud'],aguac:['Aguacate','Fruta y verdura','ud'],huevo:['Huevos','Lácteos y huevos','ud'],mozza:['Mozzarella','Lácteos y huevos','g'],qfresco:['Queso fresco','Lácteos y huevos','g'],pan:['Pan integral','Pan y despensa','rebanadas'],wrap:['Tortillas de trigo integrales','Pan y despensa','ud'],arroz:['Vasito de arroz','Pan y despensa','ud'],quinoa:['Vasito de quinoa','Pan y despensa','ud'],atun:['Atún en lata','Pan y despensa','latas'],crema:['Crema de calabaza hecha','Pan y despensa','g'],garb:['Garbanzos cocidos','Pan y despensa','g'],hummus:['Hummus','Pan y despensa','g'],pasta:['Pasta integral','Pan y despensa','g'],tomfrito:['Tomate triturado','Pan y despensa','g'],panham:['Pan de hamburguesa integral','Pan y despensa','ud']};
 const c=(id,n,min,p,pr,ba,i,s)=>({id,n,min,p,pr,ba,i,s});
 const CEN=[
