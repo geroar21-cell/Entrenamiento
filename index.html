@@ -59,7 +59,7 @@ svg.ch{width:100%;height:200px;display:block}[hidden]{display:none!important}
 <nav aria-label="Secciones"><div id="nav"></div></nav>
 <script>
 {
-const SES={A:{n:'Empuje fuerte',d:'Pecho, hombro y tríceps',x:['banca','militar','contractora','latman','tripolea']},B:{n:'Tirón fuerte',d:'Espalda y bíceps',x:['dominadas','remobajo','face','curlpolea']},C:{n:'Empuje variado',d:'Pecho alto, hombro y abdomen',x:['inclinado','cruces','latpolea','tricabeza','plancha']},D:{n:'Tirón variado',d:'Espalda, bíceps y abdomen',x:['jalon','remouno','pajaros','martillo','abdomen']}};
+const SES={A:{n:'Empuje fuerte',d:'Pecho, hombro y tríceps',x:['banca','militar','contractora','latman','tripolea']},B:{n:'Tirón fuerte',d:'Espalda y bíceps',x:['dominadas','remobajo','face','curlman']},C:{n:'Empuje variado',d:'Pecho alto, hombro y abdomen',x:['inclinado','cruces','latpolea','tricabeza','plancha']},D:{n:'Tirón variado',d:'Espalda, bíceps y abdomen',x:['jalon','remouno','pajaros','martillo','abdomen']}};
 const e=(n,s,lo,hi,t,kg,c,alt,r=90)=>({n,s,lo,hi,t,kg,c,alt,r});
 const EX={
 banca:e('Press de banca en barra guiada',4,6,10,'bar',65,'Coloca antes los topes a la altura del pecho, para que la barra nunca pueda aplastarte.','bancapausa',150),
@@ -67,9 +67,9 @@ bancapausa:e('Banca con pausa de 2 segundos',4,6,10,'bar',55,'Para 2 segundos ce
 militar:e('Press militar sentado',3,8,12,'bar',20,'Banco casi vertical y espalda apoyada.','presshombro',120),
 presshombro:e('Press de hombro con mancuernas',3,10,20,'db',9,'Sentado. Baja en 3 segundos para que 10 kg cundan.','militar'),
 contractora:e('Contractora',3,10,15,'cab',25,'Junta los brazos, aguanta 1 segundo y vuelve lento.','cruces'),
-cruces:e('Cruces en polea alta',3,12,15,'cab',null,'Una polea en cada mano, codos algo flexionados.','contractora'),
+cruces:e('Cruces en polea alta',3,12,15,'cab',null,'De pie entre las dos poleas, un paso por delante y el pecho algo inclinado. Baja las manos en arco hasta juntarlas delante del ombligo, con los codos algo flexionados, y vuelve lento.','contractora'),
 latman:e('Elevaciones laterales con mancuernas',3,12,20,'db',7,'Hasta la altura del hombro, sin balancearte.','latpolea',75),
-latpolea:e('Elevación lateral en polea baja',3,12,20,'cab',null,'Un brazo cada vez, con el cable por detrás.','latman',60),
+latpolea:e('Elevación lateral en polea baja',3,12,20,'cab',null,'De lado a la polea, coge el agarre con la mano más lejana. Sube el brazo hacia el lado hasta la altura del hombro, codo algo flexionado, y baja lento. Muy poco peso.','latman',60),
 tripolea:e('Tríceps en polea con cuerda',3,10,15,'cab',35,'Codos pegados al cuerpo y extensión completa.','tricabeza',75),
 tricabeza:e('Tríceps sobre la cabeza en polea',3,10,15,'cab',null,'De espaldas a la polea, codos hacia delante.','tripolea',75),
 dominadas:e('Dominadas',4,6,10,'bw',0,'Baja del todo y con control. Peso extra en mochila, nunca en los tobillos.','supinas',150),
