@@ -59,12 +59,12 @@ svg.ch{width:100%;height:200px;display:block}[hidden]{display:none!important}
 <nav aria-label="Secciones"><div id="nav"></div></nav>
 <script>
 {
-const SES={A:{n:'Empuje fuerte',d:'Pecho, hombro y tríceps',x:['banca','militar','contractora','latman','tripolea']},B:{n:'Tirón fuerte',d:'Espalda y bíceps',x:['dominadas','remobajo','face','curlman']},C:{n:'Empuje variado',d:'Pecho alto, hombro y abdomen',x:['inclinado','cruces','latpolea','tricabeza','plancha']},D:{n:'Tirón variado',d:'Espalda, bíceps y abdomen',x:['jalon','remouno','pajaros','martillo','abdomen']}};
+const SES={A:{n:'Pecho y tríceps',d:'Pecho, hombro lateral y tríceps',x:['banca','contractora','latman','tripolea']},B:{n:'Tirón fuerte',d:'Espalda y bíceps',x:['dominadas','remobajo','face','curlman']},C:{n:'Hombro y abdomen',d:'Hombro, pecho alto, trapecio y abdomen',x:['militar','inclinado','encog','tricabeza','pallof']},D:{n:'Tirón variado',d:'Espalda, bíceps y abdomen',x:['jalon','remouno','pajaros','martillo','abdomen']}};
 const e=(n,s,lo,hi,t,kg,c,alt,r=90)=>({n,s,lo,hi,t,kg,c,alt,r});
 const EX={
 banca:e('Press de banca en barra guiada',4,6,10,'bar',65,'Coloca antes los topes a la altura del pecho, para que la barra nunca pueda aplastarte.','bancapausa',150),
 bancapausa:e('Banca con pausa de 2 segundos',4,6,10,'bar',55,'Para 2 segundos cerca del pecho, sin rebotar. Topes puestos.','banca',150),
-militar:e('Press militar sentado',3,8,12,'bar',20,'Banco casi vertical y espalda apoyada.','presshombro',120),
+militar:e('Press militar sentado',4,8,12,'bar',20,'Banco casi vertical y espalda apoyada.','presshombro',120),
 presshombro:e('Press de hombro con mancuernas',3,10,20,'db',9,'Sentado. Baja en 3 segundos para que 10 kg cundan.','militar'),
 contractora:e('Contractora',3,10,15,'cab',25,'Junta los brazos, aguanta 1 segundo y vuelve lento.','cruces'),
 cruces:e('Cruces en polea alta',3,12,15,'cab',null,'De pie entre las dos poleas, un paso por delante y el pecho algo inclinado. Baja las manos en arco hasta juntarlas delante del ombligo, con los codos algo flexionados, y vuelve lento.','contractora'),
@@ -83,12 +83,15 @@ curlpolea:e('Curl de bíceps en polea baja',3,8,12,'cab',null,'Codos quietos y b
 curlman:e('Curl con mancuerna, un brazo',3,8,12,'db',16,'Carga una sola mancuerna, hasta 18 kg, y alterna brazos.','curlpolea',75),
 martillo:e('Curl martillo',3,10,15,'db',10,'Pulgares arriba. Sin balanceo.','marcuerda',75),
 marcuerda:e('Curl martillo con cuerda',3,10,15,'cab',null,'Cuerda en la polea baja, codos quietos.','martillo',75),
-inclinado:e('Press inclinado en barra guiada',4,8,12,'bar',55,'Banco a unos 30 grados. Topes puestos.','incpausa',120),
+inclinado:e('Press inclinado en barra guiada',3,8,12,'bar',55,'Banco a unos 30 grados. Topes puestos.','incpausa',120),
 incpausa:e('Inclinado con pausa',4,8,12,'bar',45,'2 segundos de pausa abajo. Topes puestos.','inclinado',120),
 jalon:e('Jalón al pecho',4,8,12,'cab',70,'Pecho alto, barra hacia la clavícula.','jalonestrecho',120),
 jalonestrecho:e('Jalón con agarre estrecho',4,8,12,'cab',null,'Codos pegados al cuerpo.','jalon',120),
 remouno:e('Remo a una mano en polea baja',3,10,12,'cab',null,'Lleva el codo a la cadera, sin girar el tronco.','remoman'),
 remoman:e('Remo con mancuerna apoyado en banco',3,10,15,'db',18,'Pecho apoyado en el banco y espalda larga.','remouno'),
+encog:e('Encogimientos con barra guiada',3,10,15,'bar',null,'De pie, barra a la altura de los muslos y brazos rectos. Sube los hombros hacia las orejas, aguanta 1 segundo y baja lento. Sin girarlos.','encogman',90),
+encogman:e('Encogimientos con mancuernas',3,15,20,'db',10,'Brazos rectos. Sube los hombros, aguanta 2 segundos y baja lento.','encog',75),
+pallof:e('Press Pallof en polea',3,10,15,'cab',null,'De lado a la polea, agarre pegado al pecho. Estira los brazos al frente sin dejar que el cable te gire, aguanta 2 segundos y vuelve. Las repeticiones son por lado.','plancha',60),
 plancha:e('Plancha',3,30,60,'sec',null,'Glúteos y abdomen apretados. Anota segundos.','planchalat',60),
 planchalat:e('Plancha lateral',3,20,45,'sec',null,'Segundos por lado, con el cuerpo en línea recta.','plancha',60),
 abdomen:e('Elevación de piernas colgado',3,10,15,'bw',0,'Sube sin impulso. Si notas molestias, usa el crunch.','crunch',60),
