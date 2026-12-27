@@ -59,12 +59,12 @@ svg.ch{width:100%;height:200px;display:block}[hidden]{display:none!important}
 <nav aria-label="Secciones"><div id="nav"></div></nav>
 <script>
 {
-const SES={A:{n:'Pecho y tríceps',d:'Pecho, hombro lateral y tríceps',x:['banca','contractora','latman','tripolea']},B:{n:'Tirón fuerte',d:'Espalda y bíceps',x:['dominadas','remobajo','face','curlman']},C:{n:'Hombro y abdomen',d:'Hombro, pecho alto, tríceps y abdomen',x:['militar','inclinado','tricabeza','abdomen','plancha']},D:{n:'Tirón variado',d:'Espalda, bíceps y abdomen',x:['jalon','remouno','pajaros','martillo','crunch']}};
+const SES={A:{n:'Pecho y hombro',d:'Pecho, hombro y tríceps',x:['banca','militar','contractora','latman','tripolea']},B:{n:'Tirón fuerte',d:'Espalda y bíceps',x:['dominadas','remobajo','face','curlman']},C:{n:'Pecho alto y pierna',d:'Pecho alto, pierna suave, tríceps y abdomen',x:['inclinado','sentadilla','tricabeza','abdomen','plancha']},D:{n:'Tirón variado',d:'Espalda, bíceps y abdomen',x:['jalon','remouno','pajaros','martillo','crunch']}};
 const e=(n,s,lo,hi,t,kg,c,alt,r=90)=>({n,s,lo,hi,t,kg,c,alt,r});
 const EX={
 banca:e('Press de banca en barra guiada',4,6,10,'bar',65,'Coloca antes los topes a la altura del pecho, para que la barra nunca pueda aplastarte.','bancapausa',150),
 bancapausa:e('Banca con pausa de 2 segundos',4,6,10,'bar',55,'Para 2 segundos cerca del pecho, sin rebotar. Topes puestos.','banca',150),
-militar:e('Press militar sentado',4,8,12,'bar',20,'Banco casi vertical y espalda apoyada.','presshombro',120),
+militar:e('Press militar sentado',3,8,12,'bar',20,'Banco casi vertical y espalda apoyada.','presshombro',120),
 presshombro:e('Press de hombro con mancuernas',3,10,20,'db',9,'Sentado. Baja en 3 segundos para que 10 kg cundan.','militar'),
 contractora:e('Contractora',3,10,15,'cab',25,'Junta los brazos, aguanta 1 segundo y vuelve lento.','cruces'),
 cruces:e('Cruces en polea alta',3,12,15,'cab',null,'De pie entre las dos poleas, un paso por delante y el pecho algo inclinado. Baja las manos en arco hasta juntarlas delante del ombligo, con los codos algo flexionados, y vuelve lento.','contractora'),
@@ -83,7 +83,7 @@ curlpolea:e('Curl de bíceps en polea baja',3,8,12,'cab',null,'Codos quietos y b
 curlman:e('Curl con mancuerna, un brazo',3,8,12,'db',16,'Carga una sola mancuerna, hasta 18 kg, y alterna brazos.','curlpolea',75),
 martillo:e('Curl martillo',3,10,15,'db',10,'Pulgares arriba. Sin balanceo.','marcuerda',75),
 marcuerda:e('Curl martillo con cuerda',3,10,15,'cab',null,'Cuerda en la polea baja, codos quietos.','martillo',75),
-inclinado:e('Press inclinado en barra guiada',3,8,12,'bar',55,'Banco a unos 30 grados. Topes puestos.','incpausa',120),
+inclinado:e('Press inclinado en barra guiada',4,8,12,'bar',55,'Banco a unos 30 grados. Topes puestos.','incpausa',120),
 incpausa:e('Inclinado con pausa',4,8,12,'bar',45,'2 segundos de pausa abajo. Topes puestos.','inclinado',120),
 jalon:e('Jalón al pecho',4,8,12,'cab',70,'Pecho alto, barra hacia la clavícula.','jalonestrecho',120),
 jalonestrecho:e('Jalón con agarre estrecho',4,8,12,'cab',null,'Codos pegados al cuerpo.','jalon',120),
@@ -92,6 +92,8 @@ remoman:e('Remo con mancuerna apoyado en banco',3,10,15,'db',18,'Pecho apoyado e
 encog:e('Encogimientos con barra guiada',3,10,15,'bar',null,'De pie, barra a la altura de los muslos y brazos rectos. Sube los hombros hacia las orejas, aguanta 1 segundo y baja lento. Sin girarlos.','encogman',90),
 encogman:e('Encogimientos con mancuernas',3,15,20,'db',10,'Brazos rectos. Sube los hombros, aguanta 2 segundos y baja lento.','encog',75),
 pallof:e('Press Pallof en polea',3,10,15,'cab',null,'De lado a la polea, agarre pegado al pecho. Estira los brazos al frente sin dejar que el cable te gire, aguanta 2 segundos y vuelve. Las repeticiones son por lado.','plancha',60),
+sentadilla:e('Sentadilla sin peso',3,8,12,'sp',null,'Sin barra ni mancuernas. Baja en 3 segundos solo hasta donde vayas cómodo, sin llegar al fondo, y sube con control. Si notas molestias, para.','sentbanco',90),
+sentbanco:e('Sentadilla al banco, sin peso',3,8,12,'sp',null,'Baja despacio hasta rozar el banco y sube. El banco te marca el tope. Si notas molestias, para.','sentadilla',90),
 plancha:e('Plancha',3,30,60,'sec',null,'Glúteos y abdomen apretados. Anota segundos.','planchalat',60),
 planchalat:e('Plancha lateral',3,20,45,'sec',null,'Segundos por lado, con el cuerpo en línea recta.','plancha',60),
 abdomen:e('Elevación de piernas colgado',3,10,15,'bw',0,'Sube sin impulso. Si notas molestias, usa el crunch.','crunch',60),
@@ -183,8 +185,9 @@ const cur=x=>(cfg().swap||{})[x]||x;
 const last=x=>{const w=W().filter(w=>w.ex?.[x]?.length);return w.length?w.at(-1).ex[x]:null};
 function plan(x){
   const E=EX[x],l=last(x),u=E.t==='sec'?'segundos':'repeticiones';
-  if(!l)return{kg:E.kg,r:'',t:E.kg?`Empieza con unos ${nf(E.kg)} kg y ajusta.`:E.t==='sec'?`Aguanta entre ${E.lo} y ${E.hi} segundos.`:E.t==='bw'?'Empieza sin peso extra.':'Elige un peso ligero con el que controles la técnica.'};
+  if(!l)return{kg:E.kg,r:'',t:E.kg?`Empieza con unos ${nf(E.kg)} kg y ajusta.`:E.t==='sec'?`Aguanta entre ${E.lo} y ${E.hi} segundos.`:E.t==='sp'?'Sin peso y sin prisa.':E.t==='bw'?'Empieza sin peso extra.':'Elige un peso ligero con el que controles la técnica.'};
   const kg=l.at(-1).k,tot=l.reduce((a,s)=>a+s.r,0),all=n=>l.length>=E.s&&l.every(s=>s.r>=n),st=E.t==='bar'?small()*2:E.t==='cab'?small():E.t==='bw'?small():0;
+  if(E.t==='sp')return{kg:null,t:all(E.hi)?'Objetivo cumplido. No añadas peso todavía: baja aún más lento.':`Última vez, ${tot} repeticiones en total. Prioriza que salgan cómodas.`};
   if(E.t==='sec')return{kg:null,t:all(E.hi)?'Objetivo cumplido. Prueba la variante.':`Última vez, ${tot} segundos en total. Supéralo.`};
   if(all(E.hi)){
     if(E.t==='bar'&&small()===5&&!all(E.hi+2))return{kg,t:`Tu salto es de 10 kg: llega a ${E.hi+2} en todas las series antes de subir.`};
@@ -272,7 +275,7 @@ function vWork(){
   <section><div class="w"><h3>Al terminar el descanso</h3><div class="chips"><button data-a="snd" aria-pressed="${sonar()}">Campanita</button><button data-a="ntf" aria-pressed="${!!avisa()}">Notificación</button><button data-a="mus" aria-pressed="${!!cfg().mus}">Escucho música</button></div><p class="mut">${cfg().mus?'Tu música no se para, pero deja la app abierta: con el móvil bloqueado el aviso puede fallar.':'Suena aunque bloquees el móvil o cambies de app. No la cierres del todo. Si pones música, se parará en cada descanso.'}</p></div></section>
   ${s.x.map(b=>{const x=dr.sw[b]||b,E=EX[x],p=(dr.ex[x]??=mk(x),plan(x)),l=last(x),sec=E.t==='sec';
     return `<section><div class="w"><div class="row sp"><h2 class="grow">${h(E.n)}</h2><button class="tx" data-a="swap" data-v="${b}">Variante</button></div><p class="mut">${E.s} series de ${E.lo}-${E.hi} ${sec?'segundos':'repeticiones'}. ${h(E.c)}</p><p class="tip">${h(p.t)}</p>${l?`<p class="mut">Última vez: ${l.map(q=>sec?q.r+' s':(q.k?nf(q.k)+' kg × ':'')+q.r).join(', ')}</p>`:''}
-    ${dr.ex[x].map((q,i)=>`<div class="set"><b>${i+1}</b><div>${sec?'':`<label for="k-${x}-${i}">${E.t==='bw'?'kg extra':'kg'}</label><input id="k-${x}-${i}" data-i="${x},${i},k" inputmode="decimal" autocomplete="off" value="${h(q.k)}">`}</div><div><label for="r-${x}-${i}">${sec?'segundos':'repes'}</label><input id="r-${x}-${i}" data-i="${x},${i},r" inputmode="numeric" autocomplete="off" value="${h(q.r)}" placeholder="${E.lo}-${E.hi}"></div>${ck('set',x+','+i,q.ok,'Serie '+(i+1)+' hecha')}</div>`).join('')}<button class="tx" data-a="addset" data-v="${x}">Añadir serie</button></div></section>`}).join('')}
+    ${dr.ex[x].map((q,i)=>`<div class="set"><b>${i+1}</b><div>${sec||E.t==='sp'?'':`<label for="k-${x}-${i}">${E.t==='bw'?'kg extra':'kg'}</label><input id="k-${x}-${i}" data-i="${x},${i},k" inputmode="decimal" autocomplete="off" value="${h(q.k)}">`}</div><div><label for="r-${x}-${i}">${sec?'segundos':'repes'}</label><input id="r-${x}-${i}" data-i="${x},${i},r" inputmode="numeric" autocomplete="off" value="${h(q.r)}" placeholder="${E.lo}-${E.hi}"></div>${ck('set',x+','+i,q.ok,'Serie '+(i+1)+' hecha')}</div>`).join('')}<button class="tx" data-a="addset" data-v="${x}">Añadir serie</button></div></section>`}).join('')}
   <section><div class="w"><h2>¿Cómo ha ido?</h2><div class="chips">${['Fácil','Bien','Muy duro'].map(v=>`<button data-a="feel" data-v="${v}" aria-pressed="${dr.feel===v}">${v}</button>`).join('')}</div><button class="go" style="width:100%" data-a="fin">Terminar y guardar</button>${open.del?'<div class="row"><span class="grow">¿Descartar lo anotado?</span><button data-a="del">Sí, descartar</button><button data-a="tog" data-v="del">No</button></div>':'<button class="tx" data-a="tog" data-v="del">Descartar entrenamiento</button>'}</div></section>`}
 const FIL=[['','Todas',()=>1],['r','12 min o menos',x=>x.min<=12],['a','Air fryer',x=>TOOL[x.id]==='Air fryer'],['s','Sartén',x=>TOOL[x.id].includes('artén')],['m','Microondas o sin cocinar',x=>/Micro|Sin/.test(TOOL[x.id])]];
 function vCom(){
@@ -292,7 +295,7 @@ function vCpr(){
   <section><div class="w"><h2>${P.length===1?'1 cena elegida':P.length+' cenas elegidas'}</h2><div class="chips">${CEN.map(x=>`<button data-a="din" data-v="${x.id}" aria-pressed="${P.includes(x.id)}">${h(x.n)}</button>`).join('')}</div>${P.length?`<h3>¿Cuántas veces?</h3>${P.map(id=>`<div class="row" style="flex-wrap:nowrap"><span class="grow">${h(cen(id)?.n)}</span><button data-a="n2" data-v="${id}">${s.n2?.[id]?'2 veces':'1 vez'}</button></div>`).join('')}`:''}</div></section>
   <section><div class="w"><div class="row sp"><h2>Lista: quedan ${left}</h2><button data-a="copy">Copiar</button></div>${SEC.map(S=>{const L=I.filter(i=>i.sec===S);return L.length?`<div><h3 style="margin-top:10px">${S}</h3>${L.map(i=>`<div class="row" style="flex-wrap:nowrap"><button class="it" data-a="got" data-v="${h(i.id)}" aria-pressed="${!!got[i.id]}"><i>${got[i.id]?'✓':''}</i><span class="grow">${h(i.n)}</span><span class="mut">${h(i.t)}</span></button>${i.x?`<button class="sq" data-a="rmx" data-v="${h(i.id)}" aria-label="Quitar ${h(i.n)}">×</button>`:''}</div>`).join('')}</div>`:''}).join('')}
   <form id="fx" class="row" style="flex-wrap:nowrap;margin-top:16px"><input id="nx" aria-label="Añadir producto" placeholder="Añadir producto" maxlength="60"><button>Añadir</button></form></div></section>`}
-const uni=x=>EX[x]?.t==='sec'?'s':'rep',serie=(x,q)=>EX[x]?.t==='sec'?nf(q.r)+' s':EX[x]?.t==='bw'?(q.k?'+'+nf(q.k)+' kg × ':'')+nf(q.r):nf(q.k)+' kg × '+nf(q.r);
+const uni=x=>EX[x]?.t==='sec'?'s':'rep',serie=(x,q)=>EX[x]?.t==='sec'?nf(q.r)+' s':['bw','sp'].includes(EX[x]?.t)?(q.k?'+'+nf(q.k)+' kg × ':'')+nf(q.r):nf(q.k)+' kg × '+nf(q.r);
 const tot=L=>{const t={s:0,r:0,k:0};L.forEach(([x,l])=>l.forEach(q=>{t.s++;if(EX[x]?.t!=='sec'){t.r+=q.r;if(EX[x]?.t!=='bw')t.k+=q.k*q.r}}));return t};
 const fichas=(x,l)=>`<p class="ing">${l.map(q=>`<span>${serie(x,q)}</span>`).join('')}</p>`;
 function cambio(x,at0){
@@ -323,7 +326,7 @@ function draw(){
   const f=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
   s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.setAttribute('aria-label',`${E.n}: ${P.map(p=>nf(Math.round(p[1]))).join(', ')}`);
   s.innerHTML=`<line x1="0" x2="${w}" y1="${H-26}" y2="${H-26}" stroke="var(--line)"/><polyline fill="none" stroke="var(--link)" stroke-width="3" points="${P.map((p,i)=>X(i)+','+Y(p[1])).join(' ')}"/>${P.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p[1])}" r="5" fill="var(--link)"/>`).join('')}<text x="${X(P.length-1)}" y="${Y(v.at(-1))-12}" text-anchor="middle" fill="var(--ink)" font-weight="700" font-size="16">${nf(Math.round(v.at(-1)))}</text><text x="${P.length<2?w/2:2}" y="${H-6}" font-size="13" fill="var(--mut)" text-anchor="${P.length<2?'middle':'start'}">${f(P[0][0])}</text>${P.length>1?`<text x="${w-2}" y="${H-6}" font-size="13" fill="var(--mut)" text-anchor="end">${f(P.at(-1)[0])}</text>`:''}`;
-  $('chn').textContent=est?'Tu mejor serie de cada día convertida en fuerza estimada (kg), combinando peso y repeticiones. Sirve para ver la tendencia, no como máximo real.':E.t==='sec'?'Segundos de tu mejor serie.':'Repeticiones más kilos extra de tu mejor serie.'}
+  $('chn').textContent=est?'Tu mejor serie de cada día convertida en fuerza estimada (kg), combinando peso y repeticiones. Sirve para ver la tendencia, no como máximo real.':E.t==='sec'?'Segundos de tu mejor serie.':E.t==='sp'?'Repeticiones de tu mejor serie.':'Repeticiones más kilos extra de tu mejor serie.'}
 
 const ICO={hoy:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',entreno:'<path d="M7 7v10M17 7v10M3.5 9.5v5M20.5 9.5v5M7 12h10"/>',comidas:'<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21v-7h-3V8c0-3 1.5-5 3-5z"/>',compra:'<path d="M4 8h16l-1.5 12h-13zM8.5 8a3.5 3.5 0 0 1 7 0"/>',progreso:'<path d="M4 20h16M5 15l5-5 3 3 6-7"/>'};
 function render(){
@@ -374,7 +377,7 @@ swap(b){const x=dr.sw[b]||b,y=x===b?EX[b].alt:b;if(dr.ex[x].some(q=>q.ok))return
   dr.sw[b]=y;delete dr.ex[x];dr.ex[y]=mk(y);put('cfg',{...cfg(),swap:{...(cfg().swap||{}),[b]:y}});saveDr();render()},
 set(v,b){const[x,i]=v.split(','),q=dr.ex[x][i];
   if(!q.ok){if(!num(q.r)){toast('Anota primero las repeticiones o los segundos.');$(`r-${x}-${i}`).focus();return}
-    if(EX[x].t!=='sec'&&EX[x].t!=='bw'&&num(q.k)==null){toast('Anota primero el peso.');$(`k-${x}-${i}`).focus();return}
+    if(!['sec','bw','sp'].includes(EX[x].t)&&num(q.k)==null){toast('Anota primero el peso.');$(`k-${x}-${i}`).focus();return}
     q.ok=true;const n=dr.ex[x][+i+1];if(n&&!n.ok&&q.k!==''){n.k=q.k;const el=$(`k-${x}-${+i+1}`);if(el)el.value=q.k}rest(EX[x].r)}else q.ok=false;
   b.setAttribute('aria-pressed',q.ok);b.textContent=q.ok?'✓':'';saveDr()},
 addset(x){const l=dr.ex[x].at(-1);dr.ex[x].push({k:l.k,r:'',ok:false});saveDr();render()},
