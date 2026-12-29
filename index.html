@@ -60,7 +60,7 @@ svg.ch{width:100%;height:200px;display:block}[hidden]{display:none!important}
 <nav aria-label="Secciones"><div id="nav"></div></nav>
 <script>
 {
-const SES={A:{n:'Pecho y hombro',d:'Pecho, hombro y tríceps',x:['banca','militar','contractora','latman','tripolea']},B:{n:'Tirón fuerte',d:'Espalda y bíceps',x:['dominadas','remobajo','face','curlman']},C:{n:'Pecho alto y pierna',d:'Pecho alto, pierna suave, tríceps y abdomen',x:['inclinado','sentadilla','tricabeza','abdomen','plancha']},D:{n:'Tirón variado',d:'Espalda, bíceps y abdomen',x:['jalon','remouno','pajaros','martillo','crunch']}};
+const SES={A:{n:'Pecho y hombro',d:'Pecho, hombro y tríceps',x:['banca','militar','contractora','latman','tripolea']},B:{n:'Tirón fuerte',d:'Espalda y bíceps',x:['dominadas','remobajo','face','curlman']},C:{n:'Pecho alto y pierna',d:'Pecho alto, pierna suave, tríceps y abdomen',x:['inclinado','sentadilla','tricabeza','abdomen','plancha']},D:{n:'Tirón variado',d:'Espalda, bíceps y oblicuos',x:['jalon','remouno','pajaros','martillo','oblicuos']}};
 const e=(n,s,lo,hi,t,kg,c,alt,r=90)=>({n,s,lo,hi,t,kg,c,alt,r});
 const EX={
 banca:e('Press de banca en barra guiada',4,6,10,'bar',65,'Coloca antes los topes a la altura del pecho, para que la barra nunca pueda aplastarte.','bancapausa',150),
@@ -96,6 +96,7 @@ pallof:e('Press Pallof en polea',3,10,15,'cab',null,'De lado a la polea, agarre 
 sentadilla:e('Sentadilla sin peso',3,8,12,'sp',null,'Sin barra ni mancuernas. Baja en 3 segundos solo hasta donde vayas cómodo, sin llegar al fondo, y sube con control. Si notas molestias, para.','sentbanco',90),
 sentbanco:e('Sentadilla al banco, sin peso',3,8,12,'sp',null,'Baja despacio hasta rozar el banco y sube. El banco te marca el tope. Si notas molestias, para.','sentadilla',90),
 plancha:e('Plancha',3,30,60,'sec',null,'Glúteos y abdomen apretados. Anota segundos.','planchalat',60),
+oblicuos:e('Oblicuos con mancuerna',3,12,15,'db',10,'De pie, una sola mancuerna en una mano. Inclínate despacio hacia ese lado y vuelve a subir apretando el lado contrario. Sin girar ni echarte hacia delante. Las repeticiones son por lado.','planchalat',60),
 planchalat:e('Plancha lateral',3,20,45,'sec',null,'Segundos por lado, con el cuerpo en línea recta.','plancha',60),
 abdomen:e('Elevación de piernas colgado',3,10,15,'bw',0,'Sube sin impulso. Si notas molestias, usa el crunch.','crunch',60),
 crunch:e('Crunch en polea alta, sentado',3,12,20,'cab',null,'Sentado en el banco, enrolla el tronco.','abdomen',60)};
@@ -192,7 +193,7 @@ function plan(x){
   if(E.t==='sec')return{kg:null,t:all(E.hi)?'Objetivo cumplido. Prueba la variante.':`Última vez, ${tot} segundos en total. Supéralo.`};
   if(all(E.hi)){
     if(E.t==='bar'&&small()===5&&!all(E.hi+2))return{kg,t:`Tu salto es de 10 kg: llega a ${E.hi+2} en todas las series antes de subir.`};
-    if(E.t==='db')return{kg,t:kg>=(x==='curlman'||x==='remoman'?18:10)?'Tope de mancuerna: baja en 3 segundos o prueba la variante.':'Sube al siguiente peso de la mancuerna.'};
+    if(E.t==='db')return{kg,t:kg>=(['curlman','remoman','oblicuos'].includes(x)?18:10)?'Tope de mancuerna: baja en 3 segundos o prueba la variante.':'Sube al siguiente peso de la mancuerna.'};
     return{kg:(kg||0)+st,t:`Sube a ${nf((kg||0)+st)} kg${E.t==='bw'?' extra en la mochila':''}.`}}
   if(l[0].r<E.lo&&kg)return{kg,t:`Te quedaste por debajo de ${E.lo}. Baja un poco el peso.`};
   return{kg,t:`Mismo peso. Supera las ${tot} ${u} en total de la última vez.`}}
